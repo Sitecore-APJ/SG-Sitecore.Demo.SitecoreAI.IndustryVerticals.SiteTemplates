@@ -27,7 +27,7 @@ const ArticleHorizontalItemCard = ({ className = '', article }: ArticleCardItemC
     >
       <ArticleCard.Root
         key={article.id}
-        className={`safra-card group relative my-4 flex max-h-52 w-full flex-row flex-nowrap p-5 transition-shadow hover:shadow-[var(--shadow-card)] ${className}`}
+        className={`bg-background group relative my-4 flex max-h-52 w-full flex-row flex-nowrap rounded-[5px] p-5 shadow-[0_0_15px_rgba(0,0,0,0.15)] transition-shadow ${className}`}
       >
         {validImageUrl && (
           <div className="bg-background-surface w-1/4 flex-none overflow-hidden rounded-[5px]">

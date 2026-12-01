@@ -228,7 +228,7 @@ export const ImageCardGrid = (props: FeaturesProps) => {
           const image = item.featureImage.jsonValue;
           return (
             <div key={index}>
-              <div className="safra-card mb-5 aspect-4/3 w-full overflow-hidden">
+              <div className="bg-background mb-5 aspect-4/3 w-full overflow-hidden rounded-[5px] shadow-[0_0_15px_rgba(0,0,0,0.15)]">
                 <Image field={image} className="h-full w-full object-cover" />
               </div>
 

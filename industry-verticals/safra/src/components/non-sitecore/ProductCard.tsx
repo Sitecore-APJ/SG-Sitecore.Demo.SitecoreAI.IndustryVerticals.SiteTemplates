@@ -25,7 +25,7 @@ export const ProductCard = ({ product, url, className }: ProductCardProps) => {
   return (
     <Link href={url} passHref>
       <div
-        className={`safra-card flex min-h-123 w-full flex-col overflow-hidden transition-shadow hover:shadow-[var(--shadow-card)] ${className}`}
+        className={`bg-background flex min-h-123 w-full flex-col overflow-hidden rounded-[5px] shadow-[0_0_15px_rgba(0,0,0,0.15)] transition-shadow ${className}`}
       >
         {/* Product Image */}
         <div className="bg-background-surface flex h-72 w-full items-center justify-center p-6">

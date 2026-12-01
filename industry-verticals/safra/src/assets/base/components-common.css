@@ -77,19 +77,14 @@
   @apply bg-accent-secondary text-foreground hover:bg-accent-secondary-hover inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors;
 }
 
-/* Soft card surface matching safra.sg cta-card */
-.safra-card {
-  @apply bg-background rounded-[5px] shadow-[var(--shadow-card)];
-}
-
 /* SAFRA-style sticky notification / hotline bar */
 .safra-alert {
-  @apply bg-accent text-background fixed right-0 bottom-6 z-50 max-w-sm px-5 py-3 text-xs font-bold tracking-wider uppercase shadow-[var(--shadow-card)] max-md:right-4 max-md:left-4 max-md:max-w-none md:right-6;
+  @apply bg-accent text-background fixed right-0 bottom-6 z-50 max-w-sm px-5 py-3 text-xs font-bold tracking-wider uppercase shadow-[0_0_15px_rgba(0,0,0,0.15)] max-md:right-4 max-md:left-4 max-md:max-w-none md:right-6;
 }
 
 /* Recommended-for-you style horizontal CTA tile */
 .safra-cta-tile {
-  @apply safra-card flex items-center gap-4 p-4 transition-shadow hover:shadow-[var(--shadow-card)];
+  @apply bg-background flex items-center gap-4 rounded-[5px] p-4 shadow-[0_0_15px_rgba(0,0,0,0.15)] transition-shadow;
 }
 
 .safra-cta-tile__thumb {

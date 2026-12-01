@@ -25,7 +25,7 @@ const ArticleItemCard = ({ className = '', article }: ArticleItemCardProps) => {
     >
       <ArticleCard.Root
         key={article.id}
-        className={`safra-card group relative overflow-hidden transition-shadow hover:shadow-[var(--shadow-card)] ${className}`}
+        className={`bg-background group relative overflow-hidden rounded-[5px] shadow-[0_0_15px_rgba(0,0,0,0.15)] transition-shadow ${className}`}
       >
         <div className="bg-background-surface h-50 w-full overflow-hidden">
           <Image

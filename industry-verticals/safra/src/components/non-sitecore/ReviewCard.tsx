@@ -26,7 +26,7 @@ const ReviewCard = (props: ReviewCardProps) => {
         <ContentSdkImage className="image-cover rounded-[5px]" field={props.fields.ReviewImage} />
       </div>
       <div className="px-5">
-        <div className="safra-card bg-background relative -top-15 flex min-h-70 flex-col items-center justify-between p-8 text-center">
+        <div className="bg-background relative -top-15 flex min-h-70 flex-col items-center justify-between rounded-[5px] p-8 text-center shadow-[0_0_15px_rgba(0,0,0,0.15)]">
           {/* Image */}
           <div className="bg-background border-accent absolute -top-10 flex h-[66px] w-[66px] items-center justify-center rounded-full border-2">
             {props.fields.Avatar.value?.src || props.isPageEditing ? (
