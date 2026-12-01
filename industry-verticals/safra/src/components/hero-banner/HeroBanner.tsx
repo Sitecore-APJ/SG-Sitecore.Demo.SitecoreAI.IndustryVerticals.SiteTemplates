@@ -102,13 +102,13 @@ export const Default = ({ params, fields, rendering }: HeroBannerProps) => {
             <div className="max-w-182">
               <div className={clsx({ shim: screenLayer })}>
                 {/* Title */}
-                <h1 className="text-center text-5xl leading-[110%] font-bold capitalize md:text-7xl md:leading-[130%] lg:text-left xl:text-[80px]">
+                <h1 className="text-center text-4xl leading-[110%] font-bold tracking-wide uppercase md:text-6xl md:leading-[120%] lg:text-left xl:text-[72px]">
                   <ContentSdkText field={fields.Title} />
-                  {!hideAccentLine && <AccentLine className="mx-auto !h-5 w-[9ch] lg:mx-0" />}
+                  {!hideAccentLine && <AccentLine className="mx-auto !h-1.5 w-20 lg:mx-0" />}
                 </h1>
 
                 {/* Description */}
-                <div className="mt-7 text-xl md:text-2xl">
+                <div className="mt-6 text-lg md:text-xl">
                   <ContentSdkRichText
                     field={fields.Description}
                     className="text-center lg:text-left"
@@ -150,13 +150,13 @@ export const TopContent = ({ params, fields, rendering }: HeroBannerProps) => {
           >
             <div className={clsx({ shim: screenLayer })}>
               {/* Title */}
-              <h1 className="text-center text-5xl leading-[110%] font-bold capitalize md:text-7xl md:leading-[130%] xl:text-[80px]">
+              <h1 className="text-center text-4xl leading-[110%] font-bold tracking-wide uppercase md:text-6xl md:leading-[120%] xl:text-[72px]">
                 <ContentSdkText field={fields.Title} />
-                {!hideAccentLine && <AccentLine className="mx-auto !h-5 w-[9ch]" />}
+                {!hideAccentLine && <AccentLine className="mx-auto !h-1.5 w-20" />}
               </h1>
 
               {/* Description */}
-              <div className="mt-7 text-xl md:text-2xl">
+              <div className="mt-6 text-lg md:text-xl">
                 <ContentSdkRichText field={fields.Description} className="text-center" />
               </div>
 

@@ -30,14 +30,16 @@ export const HomeHighlightedComponent = (): JSX.Element => {
   return (
     <div className="container mx-auto px-4">
       <div className="my-12 text-center">
-        <h2 className="text-foreground mb-4 text-3xl font-bold md:text-4xl">Get Inspired</h2>
-        <p className="text-foreground-muted text-xl">
+        <h2 className="section-title mb-4">
+          <span className="section-title-muted">Get </span>Inspired
+        </h2>
+        <p className="text-foreground-light text-base md:text-lg">
           Discover amazing products and articles from our latest stories
         </p>
       </div>
 
       <div className="text-foreground my-10 flex w-full justify-around">
-        <div className="grid grid-cols-4 gap-x-5 gap-y-3">
+        <div className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           {articlesToShow.map((a, index) => (
             <ArticleCard
               article={a}

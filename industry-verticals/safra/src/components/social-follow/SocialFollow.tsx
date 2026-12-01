@@ -45,7 +45,7 @@ export const Default = (props: SocialFollowProps) => {
 
   return (
     <div className={`component social-follow ${props?.params?.styles}`} id={id}>
-      <h5 className="text-accent mb-5 text-lg">
+      <h5 className="text-accent mb-5 text-sm font-bold tracking-wider uppercase">
         <Text field={props.fields.SocialTitle} />
       </h5>
       <div className="flex flex-col gap-y-4">
@@ -77,14 +77,17 @@ export const Horizontal = (props: SocialFollowProps) => {
 
   return (
     <div className={`component social-follow ${props?.params?.styles}`} id={id}>
-      <h5 className="text-foreground mb-5 text-lg">
+      <h5 className="text-accent mb-5 text-sm font-bold tracking-wider uppercase">
         <Text field={props.fields.SocialTitle} />
       </h5>
 
-      <div className="flex gap-2">
+      <div className="flex gap-3">
         {socialLinks.map(({ icon: Icon, field, key }) => (
           <div key={key} className="flex items-center gap-4">
-            <ContentSdkLink field={field} className="text-foreground">
+            <ContentSdkLink
+              field={field}
+              className="hover:text-accent text-foreground transition-colors"
+            >
               <Icon />
             </ContentSdkLink>
           </div>

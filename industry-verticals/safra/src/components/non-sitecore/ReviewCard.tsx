@@ -22,13 +22,13 @@ type ReviewCardProps = SitecoreItem<{
 const ReviewCard = (props: ReviewCardProps) => {
   return (
     <>
-      <div className="aspect-square min-h-96 w-full rounded-2xl">
-        <ContentSdkImage className="image-cover rounded-2xl" field={props.fields.ReviewImage} />
+      <div className="aspect-square min-h-96 w-full overflow-hidden rounded-[5px]">
+        <ContentSdkImage className="image-cover rounded-[5px]" field={props.fields.ReviewImage} />
       </div>
       <div className="px-5">
-        <div className="bg-background relative -top-15 flex min-h-70 flex-col items-center justify-between rounded-2xl p-8 text-center shadow-xl">
+        <div className="safra-card bg-background relative -top-15 flex min-h-70 flex-col items-center justify-between p-8 text-center">
           {/* Image */}
-          <div className="bg-background absolute -top-10 flex h-[66px] w-[66px] items-center justify-center rounded-full">
+          <div className="bg-background border-accent absolute -top-10 flex h-[66px] w-[66px] items-center justify-center rounded-full border-2">
             {props.fields.Avatar.value?.src || props.isPageEditing ? (
               <ContentSdkImage
                 width={50}
@@ -41,18 +41,16 @@ const ReviewCard = (props: ReviewCardProps) => {
                 <User className="size-8" />
               </div>
             )}
-            <div className="wavy-bottom-left bg-background absolute top-5 -left-7 h-[30px] w-[30px]"></div>
-            <div className="wavy-bottom-right bg-background absolute top-5 -right-7 h-[30px] w-[30px]"></div>
           </div>
-          <div className="!text-background-muted-light">
-            <div className="text-center text-xl leading-normal font-bold capitalize">
+          <div className="!text-foreground-light">
+            <div className="text-center text-xl leading-normal font-bold tracking-wide uppercase">
               <Text field={props.fields.ReviewerName} />
             </div>
             <div className="text-center text-sm leading-normal font-normal">
               <Text field={props.fields.Caption} />
             </div>
           </div>
-          <div className="!text-background-muted-light text-center text-sm leading-5 font-normal">
+          <div className="!text-foreground-light text-center text-sm leading-5 font-normal">
             <Text field={props.fields.Description} />
           </div>
           <StarRating rating={props.fields.Rating.value} />

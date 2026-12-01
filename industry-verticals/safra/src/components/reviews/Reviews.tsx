@@ -46,11 +46,11 @@ export const Default = (props: ReviewsProps) => {
             <Text field={sectionEyebrow} />
           </p>
           <div className="flex flex-col items-center justify-center gap-2">
-            <h2 className="inline-block font-bold max-lg:text-5xl" aria-label="section-title">
+            <h2 className="section-title inline-block" aria-label="section-title">
               <Text field={sectionTitle} />
             </h2>
-            <h2 className="inline-block font-bold max-lg:text-5xl" aria-label="accent-line">
-              {!hideAccentLine && <AccentLine className="w-full max-w-xs" />}
+            <h2 className="inline-block" aria-label="accent-line">
+              {!hideAccentLine && <AccentLine className="mx-auto !h-1.5 w-16" />}
             </h2>
           </div>
         </div>

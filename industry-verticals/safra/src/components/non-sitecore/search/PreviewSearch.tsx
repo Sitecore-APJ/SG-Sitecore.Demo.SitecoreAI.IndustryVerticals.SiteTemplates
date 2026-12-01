@@ -105,7 +105,7 @@ export const PreviewSearchComponent = ({
       <form ref={formRef} onSubmit={handleSubmit} className="flex-1">
         <PreviewSearch.Input
           name="query"
-          className="focus:ring-accent border-border w-full rounded-md border px-3 py-2 text-base focus:border-transparent focus:ring-2 focus:outline-none sm:px-4 sm:py-3 sm:text-lg"
+          className="focus:ring-accent/20 border-border focus:border-accent w-full rounded-[5px] border px-3 py-2 text-base focus:ring-2 focus:outline-none sm:px-4 sm:py-3 sm:text-lg"
           onChange={keyphraseHandler}
           autoComplete="off"
           placeholder="Search content, products..."

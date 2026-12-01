@@ -10,9 +10,9 @@
 
   /* bordered */
   .sxa-bordered {
-    @apply rounded-xl;
+    @apply rounded-[5px];
     > .component-content {
-      @apply rounded-xl border p-6;
+      @apply rounded-[5px] border p-6 shadow-[var(--shadow-soft)];
     }
   }
 }

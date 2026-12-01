@@ -30,16 +30,21 @@
   @apply border-r;
 }
 
+/* SAFRA text link CTA — red underline with arrow */
 .arrow-btn {
-  @apply border-b-accent text-accent inline-flex items-center justify-start gap-3 border-b leading-8;
+  @apply border-b-accent text-accent inline-flex items-center justify-start gap-3 border-b text-sm leading-8 font-semibold tracking-wide uppercase;
 
   &::after {
-    @apply bg-accent inline-block h-3 w-11 mask-[url('./images/arrow.svg')] bg-contain bg-no-repeat mask-contain mask-center mask-no-repeat content-[''];
+    @apply bg-accent inline-block h-2.5 w-8 mask-[url('./images/arrow.svg')] bg-contain bg-no-repeat mask-contain mask-center mask-no-repeat content-[''];
+  }
+
+  &:hover {
+    @apply text-accent-hover border-b-accent-hover;
   }
 }
 
 .carousel-btn {
-  @apply text-foreground! bg-background z-10 size-12 content-center rounded-full shadow-md;
+  @apply text-foreground! bg-background border-border z-10 size-11 content-center rounded-full border shadow-[var(--shadow-soft)];
 }
 
 .surface-btn {
@@ -55,13 +60,46 @@
 }
 
 .action-btn {
-  @apply text-accent hover:text-accent/80 hover:border-accent/80 border-accent flex h-10 items-center gap-3 border-b bg-transparent text-lg font-semibold;
+  @apply text-accent hover:text-accent-hover hover:border-accent-hover border-accent flex h-10 items-center gap-3 border-b bg-transparent text-base font-semibold tracking-wide uppercase;
 }
 
+/* Primary CTA — solid SAFRA red */
 .main-btn {
-  @apply bg-accent text-background hover:bg-accent/95 flex w-full items-center justify-center rounded-md p-3 text-center text-lg font-semibold transition-all hover:shadow-md;
+  @apply bg-accent text-background hover:bg-accent-hover flex w-full items-center justify-center rounded-md px-5 py-3 text-center text-sm font-bold tracking-wider uppercase transition-all hover:shadow-[var(--shadow-soft)];
 
   &[disabled] {
     @apply pointer-events-none opacity-60;
   }
+}
+
+/* Secondary CTA — SAFRA yellow (clubs / highlight actions) */
+.secondary-btn {
+  @apply bg-accent-secondary text-foreground hover:bg-accent-secondary-hover inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors;
+}
+
+/* Soft card surface matching safra.sg cta-card */
+.safra-card {
+  @apply bg-background rounded-[5px] shadow-[var(--shadow-card)];
+}
+
+/* SAFRA-style sticky notification / hotline bar */
+.safra-alert {
+  @apply bg-accent text-background fixed right-0 bottom-6 z-50 max-w-sm px-5 py-3 text-xs font-bold tracking-wider uppercase shadow-[var(--shadow-card)] max-md:right-4 max-md:left-4 max-md:max-w-none md:right-6;
+}
+
+/* Recommended-for-you style horizontal CTA tile */
+.safra-cta-tile {
+  @apply safra-card flex items-center gap-4 p-4 transition-shadow hover:shadow-[var(--shadow-card)];
+}
+
+.safra-cta-tile__thumb {
+  @apply size-14 shrink-0 overflow-hidden rounded-[5px] object-cover;
+}
+
+.safra-cta-tile__title {
+  @apply text-foreground grow text-sm font-semibold;
+}
+
+.safra-cta-tile__arrow {
+  @apply text-foreground shrink-0;
 }

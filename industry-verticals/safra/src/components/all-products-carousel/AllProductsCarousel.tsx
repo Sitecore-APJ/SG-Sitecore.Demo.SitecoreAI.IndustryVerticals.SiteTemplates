@@ -47,10 +47,14 @@ export const Default = ({ params, fields }: ProductCarouselProps) => {
     <div className={`component all-products-carousel py-5 ${params.styles}`} id={id}>
       <div className="container flex flex-col items-center gap-10 text-center">
         {/* Category Filter */}
-        <div className="bg-border flex flex-wrap justify-center rounded-lg p-1 text-lg leading-8">
+        <div className="bg-background-muted flex flex-wrap justify-center gap-1 rounded-[5px] p-1 text-sm leading-8 tracking-wide uppercase">
           {categories.map((category) => (
             <button
-              className={`!text-foreground rounded-lg px-8 py-2 ${selectedCategory === category ? 'bg-background' : ''}`}
+              className={`rounded-[5px] px-6 py-2 font-semibold transition-colors ${
+                selectedCategory === category
+                  ? 'bg-accent text-background'
+                  : '!text-foreground hover:text-accent bg-transparent'
+              }`}
               onClick={() => setSelectedCategory(category)}
               key={category}
             >

@@ -81,9 +81,9 @@ export const Default = (props: CarouselProps) => {
           className={cn('flex', 'flex-col', flexDirectionClass, 'items-center', 'w-full', 'gap-10')}
         >
           <div className="w-full space-y-5 md:w-1/3">
-            <h2 className="inline-block max-w-md">
+            <h2 className="section-title inline-block max-w-md">
               <Text field={props.fields.Title} />
-              {!hideAccentLine && <AccentLine className="w-full max-w-xs" />}
+              {!hideAccentLine && <AccentLine className="!h-1.5 w-16" />}
             </h2>
 
             <div className="max-w-md">
@@ -120,7 +120,9 @@ export const Default = (props: CarouselProps) => {
                         return (
                           <SwiperSlide key={article.id}>
                             <Link href={article.url}>
-                              <div className={`overflow-hidden rounded-lg`}>
+                              <div
+                                className={`overflow-hidden rounded-[5px] shadow-[var(--shadow-card)]`}
+                              >
                                 <ContentSdkImage
                                   field={article.fields.Image}
                                   className={cn(
@@ -133,10 +135,10 @@ export const Default = (props: CarouselProps) => {
                               {article.fields?.Title?.value && (
                                 <div className="absolute bottom-0 z-20 m-3 max-w-full xl:m-4">
                                   <div className="flex items-end">
-                                    <div className="bg-background/75 max-w-full space-y-1 overflow-hidden p-5 text-ellipsis">
-                                      <div className="flex items-center gap-1 overflow-hidden text-xs font-extralight text-ellipsis whitespace-nowrap">
-                                        <div className="h-[1px] w-7 bg-black"></div>
-                                        <div className="text-foreground/75">
+                                    <div className="bg-background max-w-full space-y-1 overflow-hidden p-4 text-ellipsis shadow-[var(--shadow-soft)]">
+                                      <div className="flex items-center gap-1 overflow-hidden text-xs font-medium tracking-wider text-ellipsis whitespace-nowrap uppercase">
+                                        <div className="bg-accent h-[2px] w-7"></div>
+                                        <div className="text-foreground-muted">
                                           <Text
                                             editable={false}
                                             field={article.fields?.Category?.fields?.Category}
@@ -149,10 +151,10 @@ export const Default = (props: CarouselProps) => {
                                         </h6>
                                       </div>
                                     </div>
-                                    <div className="bg-accent inline-block p-2">
+                                    <div className="bg-accent inline-block p-2.5">
                                       <ArrowRight
                                         size={16}
-                                        strokeWidth={1}
+                                        strokeWidth={2}
                                         className="text-background"
                                       />
                                     </div>
@@ -198,7 +200,7 @@ export const Default = (props: CarouselProps) => {
                           {articles.map((article) => (
                             <SwiperSlide key={article.id}>
                               <Link href={article.url}>
-                                <div className="overflow-hidden rounded-lg">
+                                <div className="overflow-hidden rounded-[5px] shadow-[var(--shadow-card)]">
                                   <ContentSdkImage
                                     field={article.fields.Image}
                                     className={`h-full w-full object-cover ${articles.length >= 3 ? 'aspect-4/5' : 'aspect-[3/1.8]'}`}

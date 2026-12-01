@@ -37,7 +37,7 @@ export type PromoProps = ComponentProps & {
   fields: Fields;
 };
 
-const isShadowClassActive = (val: boolean) => (val ? 'shadow-2xl' : '');
+const isShadowClassActive = (val: boolean) => (val ? 'shadow-[var(--shadow-card)]' : '');
 
 export const PromoContent = ({ ...props }) => {
   const isAccentLineVisible = !props?.params?.styles?.includes(CommonStyles.HideAccentLine);
@@ -48,12 +48,12 @@ export const PromoContent = ({ ...props }) => {
         <Text field={props.fields.PromoSubTitle} />
       </div>
 
-      <h2 className="inline-block max-w-md">
+      <h2 className="section-title inline-block max-w-md">
         <Text field={props.fields.PromoTitle} />
-        {isAccentLineVisible && <AccentLine className="w-full max-w-xs" />}
+        {isAccentLineVisible && <AccentLine className="!h-1.5 w-16" />}
       </h2>
 
-      <div className="max-w-lg text-lg">
+      <div className="text-foreground-light max-w-lg text-base leading-relaxed md:text-lg">
         <ContentSdkRichText field={props.fields.PromoDescription} />
       </div>
 
@@ -71,15 +71,15 @@ export const SingleImageContainer = ({
   return (
     <>
       {withShapes && (
-        <div className="bg-background-muted absolute top-0 left-0 z-0 aspect-6/5 w-2/3 rounded-2xl"></div>
+        <div className="bg-background-accent absolute top-0 left-0 z-0 aspect-6/5 w-2/3 rounded-[5px]"></div>
       )}
       <div>
         <div className={clsx({ 'm-4 md:m-9 md:mb-6 xl:m-15 xl:mb-8': withShapes })}>
           {withShapes && (
-            <div className="bg-background-muted absolute top-1/2 right-0 z-0 aspect-5/3 w-3/4 -translate-y-1/2 transform rounded-2xl"></div>
+            <div className="bg-background-muted absolute top-1/2 right-0 z-0 aspect-5/3 w-3/4 -translate-y-1/2 transform rounded-[5px]"></div>
           )}
           <div
-            className={`relative z-10 aspect-4/3 w-full max-w-4xl overflow-hidden rounded-2xl ${shadowClass}`}
+            className={`relative z-10 aspect-4/3 w-full max-w-4xl overflow-hidden rounded-[5px] ${shadowClass}`}
           >
             <ContentSdkImage field={PromoImageOne} className="h-full w-full object-cover" />
           </div>
@@ -103,16 +103,16 @@ export const MultipleImageContainer = ({
     <>
       <div className="flex flex-col items-center gap-8 md:flex-row">
         <div className="flex flex-col gap-10 md:w-1/3">
-          <div className="relative aspect-square overflow-visible rounded-2xl">
+          <div className="relative aspect-square overflow-visible rounded-[5px]">
             <div
-              className={`relative z-10 h-full w-full overflow-hidden rounded-2xl ${shadowClass}`}
+              className={`relative z-10 h-full w-full overflow-hidden rounded-[5px] ${shadowClass}`}
             >
               <ContentSdkImage field={PromoImageTwo} className="h-full w-full object-cover" />
             </div>
           </div>
-          <div className="relative aspect-2/3 overflow-visible rounded-2xl">
+          <div className="relative aspect-2/3 overflow-visible rounded-[5px]">
             <div
-              className={`relative z-10 h-full w-full overflow-hidden rounded-2xl ${shadowClass}`}
+              className={`relative z-10 h-full w-full overflow-hidden rounded-[5px] ${shadowClass}`}
             >
               <ContentSdkImage field={PromoImageThree} className="h-full w-full object-cover" />
             </div>
@@ -120,11 +120,11 @@ export const MultipleImageContainer = ({
         </div>
         <div className="relative w-full md:w-2/3">
           {withShapes && (
-            <div className="bg-background-muted absolute right-0 z-0 aspect-[495/422] w-3/4 rounded-2xl md:-top-10 xl:-top-15"></div>
+            <div className="bg-background-accent absolute right-0 z-0 aspect-[495/422] w-3/4 rounded-[5px] md:-top-10 xl:-top-15"></div>
           )}
-          <div className={`relative aspect-3/2 overflow-visible rounded-2xl ${marginClass} z-10`}>
+          <div className={`relative aspect-3/2 overflow-visible rounded-[5px] ${marginClass} z-10`}>
             <div
-              className={`relative z-10 h-full w-full overflow-hidden rounded-2xl ${shadowClass}`}
+              className={`relative z-10 h-full w-full overflow-hidden rounded-[5px] ${shadowClass}`}
             >
               <ContentSdkImage
                 field={PromoImageOne}
@@ -189,7 +189,7 @@ export const WithFullImage = (props: PromoProps): JSX.Element => {
   return (
     <section className={`${props.params.styles} py-20`} id={id ? id : undefined}>
       <div className={`container flex ${isPromoReversed}`}>
-        <div className="relative my-10 aspect-[1232/608] overflow-hidden rounded-2xl">
+        <div className="relative my-10 aspect-[1232/608] overflow-hidden rounded-[5px] shadow-[var(--shadow-card)]">
           <ContentSdkImage
             field={props.fields.PromoImageTwo}
             className="h-full w-full object-cover"
@@ -197,13 +197,13 @@ export const WithFullImage = (props: PromoProps): JSX.Element => {
         </div>
 
         <div className="space-y-5">
-          <div className="text-foreground-light font-semibold uppercase">
+          <div className="eyebrow">
             <Text field={props.fields.PromoSubTitle} />
           </div>
 
           <div className="grid-col-1 grid gap-5 md:grid-cols-2">
             <div className="font-bold">
-              <h2 className="max-w-md">
+              <h2 className="section-title max-w-md">
                 <Text field={props.fields.PromoTitle} />
               </h2>
             </div>
@@ -260,7 +260,7 @@ export const WithQuote = (props: PromoProps): JSX.Element => {
             >
               <ContentSdkImage
                 field={props.fields.PromoImageOne}
-                className="absolute inset-0 h-full w-full rounded-2xl object-cover"
+                className="absolute inset-0 h-full w-full rounded-[5px] object-cover shadow-[var(--shadow-card)]"
               />
             </div>
           </div>

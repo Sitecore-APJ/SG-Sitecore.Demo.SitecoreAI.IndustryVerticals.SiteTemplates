@@ -61,9 +61,9 @@ export const Default = (props: FeaturesProps) => {
     <FeatureWrapper props={props}>
       <div className="container grid grid-cols-1 py-20 lg:grid-cols-[1fr_2fr] lg:gap-10">
         <div className="mb-20 lg:mb-0">
-          <h2 className="inline-block max-w-md font-bold max-lg:text-[42px]">
+          <h2 className="section-title inline-block max-w-md">
             <Text field={featureSectionTitle.jsonValue} />
-            {!hideAccentLine && <AccentLine className="w-full max-w-xs" />}
+            {!hideAccentLine && <AccentLine className="!h-1.5 w-16" />}
           </h2>
         </div>
         <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
@@ -126,7 +126,7 @@ export const ThreeColGridCentered = (props: FeaturesProps) => {
           return (
             <div className="flex flex-col items-center justify-start 2xl:w-80" key={index}>
               {/* Image */}
-              <div className="bg-accent mb-7 flex h-20 w-20 items-center justify-center rounded-full">
+              <div className="bg-accent mb-7 flex h-20 w-20 items-center justify-center rounded-[5px]">
                 <Image field={image} />
               </div>
               {/* Title and Description */}
@@ -134,7 +134,7 @@ export const ThreeColGridCentered = (props: FeaturesProps) => {
                 <div className="mb-2 leading-0.5">
                   <Text tag="h5" className="text-accent" field={title} />
                 </div>
-                <div className="text-background-muted-light text-center">
+                <div className="text-foreground-light text-center text-sm">
                   <Text field={description} />
                 </div>
               </div>
@@ -158,19 +158,19 @@ export const NumberedGrid = (props: FeaturesProps) => {
           const description = item?.featureDescription.jsonValue;
           return (
             <div
-              className="group text-background hover:bg-accent cursor-pointer rounded-xl p-6"
+              className="group hover:bg-accent border-border bg-background cursor-pointer rounded-[5px] border p-6 shadow-[var(--shadow-soft)] transition-colors"
               key={index}
             >
               {/* Generated Number */}
-              <h1 className="group-hover:text-background text-background-muted-dark mb-2 text-7xl leading-24">
+              <h1 className="text-accent group-hover:text-background mb-2 text-6xl leading-none tracking-normal normal-case">
                 {generateIndexes(index)}
               </h1>
               {/* Title and Description */}
               <div>
-                <div className="text-accent group-hover:text-background mb-4 text-2xl leading-8 font-bold">
+                <div className="text-foreground group-hover:text-background mb-3 text-xl leading-7 font-bold tracking-wide uppercase">
                   <Text field={title} />
                 </div>
-                <div className="text-background-muted-dark group-hover:text-background leading-7">
+                <div className="text-foreground-light group-hover:text-background/90 text-sm leading-6">
                   <Text field={description} />
                 </div>
               </div>
@@ -228,15 +228,15 @@ export const ImageCardGrid = (props: FeaturesProps) => {
           const image = item.featureImage.jsonValue;
           return (
             <div key={index}>
-              <div className="mb-7 aspect-4/3 w-full overflow-hidden rounded-lg bg-white">
+              <div className="safra-card mb-5 aspect-4/3 w-full overflow-hidden">
                 <Image field={image} className="h-full w-full object-cover" />
               </div>
 
-              <h6>
+              <h6 className="tracking-wide uppercase">
                 <Text field={title} />
               </h6>
 
-              <p className="text-foreground-muted mt-1 text-lg">
+              <p className="text-foreground-light mt-1 text-base">
                 <Text field={description} />
               </p>
             </div>

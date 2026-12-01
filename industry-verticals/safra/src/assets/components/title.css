@@ -3,7 +3,7 @@
 
   h1,
   .field-title {
-    @apply cursor-pointer no-underline;
+    @apply text-accent cursor-pointer tracking-[0.15em] uppercase no-underline;
 
     > a,
     > span {

@@ -5,7 +5,7 @@
   }
 }
 
-.fix-background {
+.fill-background {
   > .component-content {
     @apply bg-cover bg-fixed bg-top-left bg-no-repeat;
   }
@@ -54,7 +54,7 @@
     }
 
     .arrow-btn {
-      @apply border-b-background;
+      @apply border-b-background text-background;
 
       &::after {
         @apply bg-background;
@@ -71,6 +71,29 @@
   &:not(.container),
   &.container > .component-content {
     @apply bg-background-muted border-background-muted;
+  }
+}
+
+.container-inverse-background {
+  > .component-content {
+    @apply border-background-inverse;
+  }
+
+  &:not(.container),
+  &.container > .component-content {
+    @apply bg-background-inverse border-background-inverse text-background;
+
+    * {
+      @apply text-inherit;
+    }
+
+    .arrow-btn {
+      @apply border-b-accent text-accent;
+
+      &::after {
+        @apply bg-accent;
+      }
+    }
   }
 }
 
@@ -117,11 +140,11 @@
 }
 
 .container-dark-background .shim {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.45);
   padding: 50px;
 }
 
 .shim {
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.55);
   padding: 50px;
 }

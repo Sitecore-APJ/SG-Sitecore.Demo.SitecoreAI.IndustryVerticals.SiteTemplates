@@ -1,26 +1,34 @@
 @theme {
-  --color-foreground: #1e1e1e;
+  /* SAFRA brand palette — aligned to https://www.safra.sg/ */
+  --color-foreground: #1a1a1a;
   --color-foreground-light: #505050;
   --color-foreground-muted: #9f9f9f;
+  --color-foreground-title-muted: #c2c2c2;
 
-  --color-background: #fff;
-  --color-background-accent: #faf3ea;
-  --color-background-muted: #f7f7f7;
+  --color-background: #ffffff;
+  --color-background-accent: #fff0f3;
+  --color-background-muted: #f5f5f5;
   --color-background-muted-light: #7a7a7a;
-  --color-background-muted-dark: #666;
+  --color-background-muted-dark: #333333;
   --color-background-surface: #fafafa;
+  --color-background-inverse: #111111;
 
-  --color-accent: #c1a25f;
+  --color-accent: #eb003f;
+  --color-accent-hover: #c90035;
+  --color-accent-secondary: #f8ce46;
+  --color-accent-secondary-hover: #e6bc2f;
 
   --color-success: #2ec1ac;
-  --color-danger: #e97171;
+  --color-danger: #e7000b;
 
-  --color-border: #e8e8e8;
+  --color-border: #e5e5e5;
 
-  --font-heading: 'Manrope', sans-serif;
-  --font-body: 'Manrope', sans-serif;
+  /* Open Sans approximates Myriad Pro used on safra.sg */
+  --font-heading: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
 
-  --radius-base: 0.5rem;
+  /* SAFRA cards use ~5px radius */
+  --radius-base: 0.3125rem;
 
   /*
   This does not show in the theme editor
@@ -34,4 +42,7 @@
   --radius-2xl: calc(var(--radius-base) * 3);
   --radius-3xl: calc(var(--radius-base) * 4);
   --radius-4xl: calc(var(--radius-base) * 5);
+
+  --shadow-card: 0 0 15px 0 rgba(0, 0, 0, 0.15);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.08);
 }

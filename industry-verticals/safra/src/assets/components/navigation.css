@@ -1,0 +1,27 @@
+/* SAFRA dark header navigation */
+.component.navigation {
+  .navigation-link {
+    @apply text-background;
+  }
+
+  /* Dropdown / nested menus stay readable on white panels */
+  ul[role='menu'] .navigation-link {
+    @apply text-foreground hover:text-accent;
+  }
+
+  .navigation-dropdown-trigger {
+    @apply text-background;
+  }
+
+  ul[role='menu'] .navigation-dropdown-trigger {
+    @apply text-foreground;
+  }
+}
+
+/* Mobile overlay already uses inverse background — keep white labels */
+.component.navigation nav.max-lg\:fixed {
+  .navigation-link,
+  .navigation-dropdown-trigger {
+    @apply text-background;
+  }
+}
